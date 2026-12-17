@@ -1,4 +1,5 @@
 .venv
 .github
 .env
+__pycache__/
 chatbot.db
