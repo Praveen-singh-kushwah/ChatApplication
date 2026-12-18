@@ -34,7 +34,7 @@ if 'chat_threads' not in st.session_state:
     st.session_state['chat_threads'] = retrieve_all_threads()
 
 add_thread(st.session_state['thread_id'])
-#************************************** sidebar ui **************************************
+# ************************************** sidebar ui **************************************
 
 if st.sidebar.button("New chat"):
     reset_chat()
@@ -75,9 +75,20 @@ if user_input:
         st.text(user_input)
         
     CONFIG = {
-        'configurable': {
-            'thread_id': st.session_state['thread_id']
-        }
+        "configurable": {
+            "thread_id": st.session_state["thread_id"]
+        },
+
+        "metadata": {
+            "thread_id": st.session_state["thread_id"],
+            "conversation_id": st.session_state["thread_id"]
+        },
+
+        "tags": [
+            "streamlit",
+            "chat-application",
+            "groq"
+        ]
     }
 
     # first add the message to message_history

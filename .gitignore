@@ -3,3 +3,4 @@
 .env
 __pycache__/
 chatbot.db
+chatbot.db*

@@ -12,6 +12,9 @@ load_dotenv()
 
 api_key = os.environ.get("GROQ_API_KEY")
 
+if not api_key:
+    raise ValueError("GROQ_API_KEY is missing from .env")
+
 llm = ChatGroq(
     model="openai/gpt-oss-20b",
     temperature=0,
